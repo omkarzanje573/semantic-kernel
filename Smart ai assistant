@@ -1,0 +1,80 @@
+import random
+import datetime
+
+# Simple emotion keywords
+mood_words = {
+    "happy": ["happy", "great", "awesome", "good", "fantastic", "excited"],
+    "sad": ["sad", "upset", "down", "unhappy", "cry", "depressed"],
+    "angry": ["angry", "mad", "furious", "annoyed", "irritated"],
+    "neutral": []
+}
+
+# Smart responses
+responses = {
+    "hello": ["Hello there 👋", "Hey! How are you?", "Hi! Glad to see you!"],
+    "how are you": ["I'm doing great! How about you?", "Feeling awesome today!", "All good! What about you?"],
+    "time": [f"The current time is {datetime.datetime.now().strftime('%H:%M:%S')}"],
+    "date": [f"Today's date is {datetime.datetime.now().strftime('%Y-%m-%d')}"],
+    "bye": ["Goodbye 👋", "See you later!", "Bye! Take care 😊"]
+}
+
+# Fun facts list
+fun_facts = [
+    "Did you know? Honey never spoils!",
+    "Octopuses have three hearts.",
+    "Bananas are berries, but strawberries aren't!",
+    "Your brain is 75% water.",
+    "The Eiffel Tower can be 15 cm taller during summer."
+]
+
+# Joke list
+jokes = [
+    "Why did the computer go to therapy? It had a hard drive 😂",
+    "I told my laptop I needed a break, and it froze 🧊",
+    "Why was the math book sad? It had too many problems!"
+]
+
+def detect_mood(user_input):
+    for mood, words in mood_words.items():
+        if any(word in user_input.lower() for word in words):
+            return mood
+    return "neutral"
+
+def smart_reply(user_input):
+    user_input = user_input.lower()
+
+    # Specific replies
+    for key in responses:
+        if key in user_input:
+            return random.choice(responses[key])
+
+    # Fun modes
+    if "joke" in user_input:
+        return random.choice(jokes)
+    if "fact" in user_input:
+        return random.choice(fun_facts)
+
+    mood = detect_mood(user_input)
+    if mood == "happy":
+        return "I'm glad to see you're happy 😊"
+    elif mood == "sad":
+        return "Oh no 😢 — want to hear a joke to cheer up?"
+    elif mood == "angry":
+        return "Take a deep breath 😤 Let's cool down together."
+    else:
+        return random.choice(["Interesting...", "Hmm, tell me more.", "That's cool!"])
+
+def main():
+    print("🤖 SmartAI Assistant — Hacktoberfest 2025")
+    print("Type 'bye' to exit.\n")
+
+    while True:
+        user_input = input("You: ")
+        if "bye" in user_input.lower():
+            print("AI:", random.choice(responses["bye"]))
+            break
+        reply = smart_reply(user_input)
+        print("AI:", reply)
+
+if __name__ == "__main__":
+    main()
